@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <title>墨页 · Markdown 阅读器</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/markdown-it.umd.min.js"></script>
+  <script defer src="./reader.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><span class="icon icon-book"></span></span>
+      <div><strong>墨页</strong><span class="brand-caption">Markdown 阅读器</span></div>
+    </div>
+    <button class="open-button" id="open-file" type="button"><span class="icon icon-folder" aria-hidden="true"></span>打开文件</button>
+    <input id="file-input" type="file" accept=".md,.markdown,text/markdown" hidden>
+    <p class="file-hint">也可以拖入 .md 文件</p>
+    <nav class="outline" aria-label="文档目录">
+      <h2>文档目录</h2>
+      <div id="outline-links"></div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sample-button" id="open-sample" type="button"><span class="icon icon-book" aria-hidden="true"></span>查看示例</button>
+      <p><span class="icon icon-lock" aria-hidden="true"></span>仅在本机读取</p>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="toolbar">
+      <button class="menu-button" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="文件和目录"><span class="icon icon-menu" aria-hidden="true"></span></button>
+      <div class="current-file">
+        <span class="icon icon-file" aria-hidden="true"></span>
+        <span id="file-name">阅读示例.md</span>
+      </div>
+      <button class="mobile-open" type="button" aria-label="打开 Markdown 文件"><span class="icon icon-folder" aria-hidden="true"></span></button>
+      <div class="theme" role="group" aria-label="配色模式">
+        <button type="button" data-theme="light" aria-label="浅色模式" aria-pressed="false"><span class="icon icon-sun" aria-hidden="true"></span></button>
+        <button type="button" data-theme="dark" aria-label="深色模式" aria-pressed="false"><span class="icon icon-moon" aria-hidden="true"></span></button>
+      </div>
+    </header>
+    <main class="reading-pane">
+      <div class="document">
+        <div class="document-meta"><span id="document-kind">内置示例</span><span aria-hidden="true">/</span><span id="encoding">UTF-8</span></div>
+        <article class="markdown" id="content" aria-label="Markdown 正文"></article>
+        <noscript>请在浏览器中启用 JavaScript 后重新打开此页面。</noscript>
+      </div>
+    </main>
+  </div>
+
+  <div class="drop-overlay" id="drop-overlay" hidden><div>松开即可打开 Markdown 文件</div></div>
+  <div class="notification" id="notification" role="status" hidden></div>
+
+  <template id="sample"># Markdown 阅读指南
+
+打开一份 Markdown 文件，像读文章一样阅读它。
+
+> 点击「打开文件」或文件夹图标，也可以把 `.md` 文件拖进窗口。右上角可切换配色。
+
+## 中文与列表
+
+- 中文、**粗体**、*斜体*和`行内代码`可以放在同一行。
+- 支持有序列表、无序列表和嵌套列表。
+  1. 打开 Markdown 文件。
+  2. 通过左侧目录跳到对应章节。
+
+## 表格
+
+| 内容 | 示例 | 对齐方式 |
+| :--- | :---: | ---: |
+| 中文文本 | 你好，世界！ | 右对齐 |
+| 行内代码 | `README.md` | 右对齐 |
+
+## 代码块
+
+```javascript
+function greet(name) {
+  console.log(`你好，${name}！`);
+}
+
+greet("世界");
+```
+</template>
+</body>
+</html>
